@@ -22,7 +22,7 @@ export default function HomePage() {
 
       const data = await res.json();
       if (res.ok && data.slug) {
-        router.push(`/wiki/${data.slug}`);
+        router.push(`/${data.slug}`);
       } else {
         alert("Erreur lors de la génération de la page.");
       }
