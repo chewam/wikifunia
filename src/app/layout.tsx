@@ -25,7 +25,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+        <header style={{ borderBottom: "1px solid #ccc", padding: "1rem 0", textAlign: "center" }}>
+          <h1 style={{ fontFamily: "Georgia, serif", fontSize: "2rem", margin: 0 }}>Wikifunia</h1>
+          <p style={{ fontSize: "0.9rem", color: "#555" }}>The encyclopedia of unbelievable facts</p>
+        </header>
+        <main style={{ maxWidth: "960px", margin: "2rem auto", padding: "0 1rem" }}>
+          {children}
+        </main>
+        <footer style={{ borderTop: "1px solid #ccc", padding: "1rem 0", textAlign: "center", fontSize: "0.8rem", color: "#777" }}>
+          © {new Date().getFullYear()} Wikifunia — A parody project inspired by Wikipedia
+        </footer>
       </body>
     </html>
   );
