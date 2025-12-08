@@ -53,39 +53,35 @@ The wiki page must be funny and describe unbelievable events where John Smith to
 
 ## 🧭 Development Plan
 
-### Étapes principales
+### 🗺️ Roadmap globale
 
-- [x] **Initialiser le projet Next.js**
-  - Créer le projet avec `npx create-next-app@latest wikifunia`
-  - Configurer TypeScript (optionnel)
-  - Créer les pages de base : `index.tsx` et `wiki/[slug].tsx`
+#### Phase 1 — MVP (Minimum Viable Product)
+- [x] Initialiser le projet Next.js
+- [x] Mettre en place le design Wikipedia-like
+- [x] Créer la page d’accueil avec formulaire
+- [x] Intégrer TailwindCSS
+- [x] Adapter le style global et le layout
+- [x] Améliorer le rendu visuel (style Wikipedia)
+- [ ] Créer la page Wiki (génération et affichage du contenu IA)
 
-- [ ] **Mettre en place le design Wikipedia-like**
-  - Ajouter un thème CSS global inspiré de Wikipedia
-  - Vérifier le rendu responsive sur mobile
+#### Phase 2 — Génération et persistance
+- [ ] Intégrer l’API d’IA (OpenAI ou Claude) pour générer le contenu
+- [ ] Mettre en place la base de données (Prisma + SQLite/PostgreSQL)
+- [ ] Sauvegarder les pages générées avec un slug unique
+- [ ] Permettre le partage via URL
 
-- [ ] **Créer le formulaire d’accueil**
-  - Champ texte pour le nom
-  - Sélecteur pour le type (personne, animal, lieu, événement…)
-  - Sélecteur pour le style d’humour
-  - Redirection vers la page générée après soumission
+#### Phase 3 — Améliorations et fonctionnalités avancées
+- [ ] Ajouter un bouton “Regénérer” pour obtenir une autre version
+- [ ] Créer un historique des pages générées
+- [ ] Ajouter des comptes utilisateurs
+- [ ] Permettre la modification et la suppression de pages
+- [ ] Ajouter un système de votes ou de “pages favorites”
 
-- [ ] **Implémenter les routes API**
-  - `/api/generate` : appelle OpenAI ou Claude pour générer le contenu
-  - `/api/wiki/[slug]` : récupère une page sauvegardée
-
-- [ ] **Ajouter la persistance des pages**
-  - Configurer une base de données (SQLite ou PostgreSQL via Prisma)
-  - Sauvegarder le contenu généré avec un slug unique
-
-- [ ] **Créer la page wiki**
-  - Mise en page type Wikipedia
-  - Chargement du contenu depuis la base
-  - Bouton de partage (URL unique)
-
-- [ ] **Tests et déploiement**
-  - Vérifier le flux complet (soumission → génération → affichage → partage)
-  - Déployer sur Vercel
+#### Phase 4 — Déploiement et optimisation
+- [ ] Tests complets (unitaires et e2e)
+- [ ] Optimisation des performances
+- [ ] Déploiement sur Vercel
+- [ ] Documentation finale du projet
 
 ---
 

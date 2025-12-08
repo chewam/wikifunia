@@ -1,66 +1,86 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+export default function HomePage() {
+  const router = useRouter();
+  const [name, setName] = useState("");
+  const [type, setType] = useState("person");
+  const [style, setStyle] = useState("absurd");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    const slug = name.trim().toLowerCase().replace(/\s+/g, "-");
+    router.push(`/wiki/${slug}?type=${type}&style=${style}`);
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <h2 className="text-2xl font-serif font-bold mb-4 border-b border-gray-300 pb-2">
+        Wikifunia
+      </h2>
+      <p className="mb-6">
+        Crée une page Wikipédia humoristique sur n’importe quel sujet !
+      </p>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label htmlFor="name" className="block font-semibold mb-1">
+            Nom du sujet
+          </label>
+          <input
+            id="name"
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Ex : John Smith"
+            className="w-full border border-gray-400 px-2 py-1"
+          />
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div>
+          <label htmlFor="type" className="block font-semibold mb-1">
+            Type de sujet
+          </label>
+          <select
+            id="type"
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+            className="w-full border border-gray-400 px-2 py-1"
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <option value="person">Personne</option>
+            <option value="animal">Animal</option>
+            <option value="place">Lieu</option>
+            <option value="event">Événement</option>
+            <option value="object">Objet</option>
+          </select>
         </div>
-      </main>
-    </div>
+
+        <div>
+          <label htmlFor="style" className="block font-semibold mb-1">
+            Style d’humour
+          </label>
+          <select
+            id="style"
+            value={style}
+            onChange={(e) => setStyle(e.target.value)}
+            className="w-full border border-gray-400 px-2 py-1"
+          >
+            <option value="absurd">Absurde</option>
+            <option value="satirical">Satirique</option>
+            <option value="poetic">Poétique</option>
+            <option value="dark">Humour noir</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          className="border border-gray-400 bg-gray-100 px-4 py-1 hover:bg-gray-200"
+        >
+          Générer la page
+        </button>
+      </form>
+    </main>
   );
 }
