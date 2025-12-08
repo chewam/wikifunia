@@ -4,16 +4,15 @@ type PageProps = {
   params: { slug: string };
 };
 
+import { prisma } from "@/lib/prisma"
+
 async function getPage(slug: string) {
-  // Temporary in-memory data (to be replaced by DB fetch)
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/api/generate-cache/${slug}`, {
-    cache: "no-store",
+  return prisma.page.findUnique({
+    where: { slug },
   });
-  if (!res.ok) return null;
-  return res.json();
 }
 
-export default async function WikiPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function WikiPage({ params }: { params: { slug: string } }) {
   const { slug } = await params;
   const page = await getPage(slug);
 
