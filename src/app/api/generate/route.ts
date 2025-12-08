@@ -23,7 +23,7 @@ const WikiPageSchema = z.object({
       content: z.string(),
     })
   ),
-  references: z.array(z.string()),
+  references: z.array(z.string()).optional().default([]),
 });
 
 // ---------------------------
@@ -91,6 +91,7 @@ export async function POST(req: Request) {
 Tu es un générateur de pages Wikipedia humoristiques.
 Tu dois produire un contenu structuré mais absurde, crédible, drôle.
 Format strict : utilise uniquement les champs fournis par la fonction.
+Tu dois remplir strictement tous les champs du schéma, y compris 'references' (liste de chaînes).
 `;
 
     // ---------------------------
