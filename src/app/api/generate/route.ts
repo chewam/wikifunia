@@ -12,12 +12,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing parameters" }, { status: 400 });
     }
 
-    const slug = name.trim().toLowerCase().replace(/\s+/g, "-");
-
-    // If page already exists, return it
-    if (pages[slug]) {
-      return NextResponse.json({ slug });
-    }
+    // Generate a unique slug (not derived from user input)
+    const slug = randomUUID();
 
     // Simulate AI generation (to be replaced by OpenAI/Claude call)
     const content = `
@@ -29,7 +25,7 @@ export async function POST(req: Request) {
 
     // Save in memory
     pages[slug] = {
-      id: randomUUID(),
+      id: slug,
       name,
       type,
       style,

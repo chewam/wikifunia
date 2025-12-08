@@ -9,11 +9,27 @@ export default function HomePage() {
   const [type, setType] = useState("person");
   const [style, setStyle] = useState("absurd");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    const slug = name.trim().toLowerCase().replace(/\s+/g, "-");
-    router.push(`/wiki/${slug}?type=${type}&style=${style}`);
+
+    try {
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, type, style }),
+      });
+
+      const data = await res.json();
+      if (res.ok && data.slug) {
+        router.push(`/wiki/${data.slug}`);
+      } else {
+        alert("Erreur lors de la génération de la page.");
+      }
+    } catch (error) {
+      console.error("Erreur API:", error);
+      alert("Impossible de générer la page pour le moment.");
+    }
   };
 
   return (
