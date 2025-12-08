@@ -1,53 +1,107 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* RESET DE BASE */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-/* Wikipedia-like theme */
-body {
+/* TYPOGRAPHIE WIKIPÉDIA */
+body.wiki-body {
+  font-family: "Arial", "Helvetica Neue", Helvetica, sans-serif;
   background-color: #f8f9fa;
   color: #202122;
-  font-family: "Arial", "Helvetica Neue", Helvetica, sans-serif;
   line-height: 1.6;
 }
 
-header {
-  background-color: #ffffff;
-  border-bottom: 1px solid #a2a9b1;
-  padding: 1rem 2rem;
+/* STRUCTURE GLOBALE */
+#globalWrapper {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: row;
+  min-height: 100vh;
 }
 
-header h1 {
-  font-family: "Linux Libertine", "Georgia", serif;
-  font-size: 2rem;
-  font-weight: 700;
-  margin: 0;
+/* SIDEBAR WIKIPÉDIA */
+.wiki-sidebar {
+  width: 180px;
+  background-color: #f6f6f6;
+  border-right: 1px solid #a2a9b1;
+  padding: 1.2rem 1rem;
+  font-size: 0.875rem;
 }
 
-header p {
+.sidebar-logo {
+  margin-bottom: 1rem;
+}
+
+.wiki-logo-text {
+  font-family: "Georgia", serif;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #000;
+  text-decoration: none;
+}
+
+.wiki-tagline {
+  font-size: 0.75rem;
+  color: #54595d;
   font-style: italic;
-  color: #54595d;
-  font-size: 0.9rem;
+  margin-top: -4px;
 }
 
-main {
-  background-color: #ffffff;
-  border: 1px solid #a2a9b1;
-  max-width: 960px;
-  margin: 2rem auto;
-  padding: 2rem;
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.05);
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
 }
 
-footer {
-  text-align: center;
-  font-size: 0.8rem;
-  color: #54595d;
-  margin: 2rem 0;
+.sidebar-link {
+  color: #0645ad;
+  text-decoration: none;
+  font-size: 0.875rem;
 }
 
+.sidebar-link:hover {
+  text-decoration: underline;
+}
+
+/* CONTENU PRINCIPAL */
+.wiki-content {
+  flex: 1;
+  padding: 1.5rem 2rem;
+}
+
+/* STYLES DES TITRES WIKIPÉDIA */
+h1, h2, h3 {
+  font-family: "Linux Libertine", "Georgia", serif;
+  font-weight: 700;
+  color: #202122;
+}
+
+h1 {
+  font-size: 1.8rem;
+  border-bottom: 1px solid #a2a9b1;
+  padding-bottom: 0.2rem;
+  margin-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  border-bottom: 1px solid #c8ccd1;
+  padding-bottom: 0.15rem;
+  margin-top: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+/* LIENS WIKIPÉDIA */
 a {
   color: #0645ad;
 }
@@ -56,20 +110,39 @@ a:hover {
   text-decoration: underline;
 }
 
-input,
-select,
-button {
+/* PARAGRAPHES */
+p {
+  margin: 0.5rem 0;
+}
+
+/* INFOBOX */
+.infobox {
+  float: right;
+  width: 260px;
+  background: #f8f9fa;
   border: 1px solid #a2a9b1;
-  border-radius: 2px;
-  padding: 0.4rem 0.6rem;
-  font-size: 0.95rem;
+  padding: 0.3rem;
+  margin: 0 0 1rem 1rem;
+  font-size: 0.9rem;
 }
 
-button {
-  background-color: #f8f9fa;
-  cursor: pointer;
+.infobox th {
+  background: #eaecf0;
+  font-weight: bold;
+  padding: 0.3rem;
+  border: 1px solid #a2a9b1;
 }
 
-button:hover {
-  background-color: #e9ecef;
+.infobox td {
+  padding: 0.3rem;
+  border: 1px solid #a2a9b1;
+}
+
+/* FOOTER */
+.wiki-footer {
+  font-size: 0.75rem;
+  color: #54595d;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid #a2a9b1;
 }
