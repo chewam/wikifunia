@@ -15,21 +15,29 @@ export async function POST(req: Request) {
     // Generate a unique slug (not derived from user input)
     const slug = randomUUID();
 
-    // Simulate AI generation (to be replaced by OpenAI/Claude call)
-    const content = `
-      <h1>${name}</h1>
-      <p><strong>Type :</strong> ${type}</p>
-      <p><strong>Style :</strong> ${style}</p>
-      <p>${name} est connu pour avoir accompli des exploits incroyables, selon les archives de Wikifunia.</p>
+    // Generate content using Vercel AI Gateway (OpenAI)
+    const prompt = `
+      Écris une page Wikipédia humoristique sur ${name}.
+      Type : ${type}.
+      Style d’humour : ${style}.
+      Le ton doit être absurde, drôle et crédible.
     `;
 
-    // Save in memory
+    const { streamText } = await import("ai");
+    const { openai } = await import("@ai-sdk/openai");
+
+    const { text } = await streamText({
+      model: openai("gpt-4o-mini"),
+      prompt,
+    });
+
+    // Save in memory (to be replaced by Prisma)
     pages[slug] = {
       id: slug,
       name,
       type,
       style,
-      content,
+      content: text,
       createdAt: new Date(),
     };
 

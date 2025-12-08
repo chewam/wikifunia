@@ -9,7 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^2.0.80",
     "@prisma/client": "^7.1.0",
+    "ai": "^5.0.108",
     "next": "16.0.7",
     "react": "19.2.0",
     "react-dom": "19.2.0"
