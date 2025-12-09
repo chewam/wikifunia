@@ -146,3 +146,67 @@ p {
   padding-top: 1rem;
   border-top: 1px solid #a2a9b1;
 }
+
+/* FORMULAIRE WIKIPEDIA */
+.form-wiki-box {
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  padding: 1rem;
+}
+
+/* INPUT / SELECT WIKIPEDIA */
+.wiki-input,
+.wiki-select {
+  width: 100%;
+  border: 1px solid #a2a9b1;
+  padding: 0.3rem;
+  background: #fff;
+}
+
+/* GROUPES DE FORMULAIRE */
+.wiki-form-group {
+  margin: 0.8rem 0;
+}
+
+/* BOUTON WIKIPEDIA */
+.wiki-button {
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+}
+
+.wiki-button:hover {
+  background: #f0f0f0;
+  border-color: #72777d;
+}
+
+/* LOADER WIKI */
+.loader-wiki {
+  width: 26px;
+  height: 26px;
+  border: 3px solid #c8ccd1;
+  border-top-color: #36c;
+  border-radius: 50%;
+  animation: spin 0.9s ease-in-out infinite;
+}
+
+/* ANIMATION GLOBALE */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* WRAPPER DU LOADER (icone + texte alignés) */
+.loader-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+/* TEXTE DU LOADER */
+.loader-text {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
