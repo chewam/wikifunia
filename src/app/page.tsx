@@ -46,7 +46,7 @@ export default function HomePage() {
         de générer automatiquement des articles absurdes, poétiques ou satiriques.
       </p>
 
-      {loading && <LoaderWiki />}
+      
 
       <h2>Informations nécessaires</h2>
 
@@ -102,9 +102,13 @@ export default function HomePage() {
         </div>
 
         <div className="wiki-form-group">
-          <button type="submit" className="wiki-button">
-            Générer la page
-          </button>
+          {loading ? (
+            <LoaderWiki />
+          ) : (
+            <button type="submit" className="wiki-button">
+              Générer la page
+            </button>
+          )}
         </div>
       </form>
     </>
