@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import LoaderWiki from "./LoaderWiki";
 
 export default function HomePage() {
   const router = useRouter();
@@ -45,29 +46,7 @@ export default function HomePage() {
         de générer automatiquement des articles absurdes, poétiques ou satiriques.
       </p>
 
-      {loading && (
-        <div style={{ marginTop: "1rem", padding: "1rem", border: "1px solid #a2a9b1", background: "#f8f9fa" }}>
-          <p><strong>Génération en cours...</strong></p>
-          <div
-            style={{
-              marginTop: "0.6rem",
-              width: "32px",
-              height: "32px",
-              border: "4px solid #a2a9b1",
-              borderTopColor: "#36c",
-              borderRadius: "50%",
-              animation: "spin 0.8s linear infinite",
-            }}
-          ></div>
-        </div>
-      )}
-
-      <style>{`
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-      `}</style>
+      {loading && <LoaderWiki />}
 
       <h2>Informations nécessaires</h2>
 
@@ -79,7 +58,7 @@ export default function HomePage() {
           pointerEvents: loading ? "none" : "auto",
         }}
       >
-        <p>
+        <div className="wiki-form-group">
           <label htmlFor="name"><strong>Nom du sujet :</strong></label><br />
           <input
             id="name"
@@ -87,27 +66,17 @@ export default function HomePage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Ex : John Smith"
-            style={{
-              marginTop: "0.3rem",
-              border: "1px solid #a2a9b1",
-              padding: "0.3rem",
-              width: "100%",
-            }}
+            className="wiki-input"
           />
-        </p>
+        </div>
 
-        <p>
+        <div className="wiki-form-group">
           <label htmlFor="type"><strong>Type de sujet :</strong></label><br />
           <select
             id="type"
             value={type}
             onChange={(e) => setType(e.target.value)}
-            style={{
-              marginTop: "0.3rem",
-              border: "1px solid #a2a9b1",
-              padding: "0.3rem",
-              width: "100%",
-            }}
+            className="wiki-select"
           >
             <option value="person">Personne</option>
             <option value="animal">Animal</option>
@@ -115,41 +84,28 @@ export default function HomePage() {
             <option value="event">Événement</option>
             <option value="object">Objet</option>
           </select>
-        </p>
+        </div>
 
-        <p>
+        <div className="wiki-form-group">
           <label htmlFor="style"><strong>Style d’humour :</strong></label><br />
           <select
             id="style"
             value={style}
             onChange={(e) => setStyle(e.target.value)}
-            style={{
-              marginTop: "0.3rem",
-              border: "1px solid #a2a9b1",
-              padding: "0.3rem",
-              width: "100%",
-            }}
+            className="wiki-select"
           >
             <option value="absurd">Absurde</option>
             <option value="satirical">Satirique</option>
             <option value="poetic">Poétique</option>
             <option value="dark">Humour noir</option>
           </select>
-        </p>
+        </div>
 
-        <p style={{ marginTop: "1rem" }}>
-          <button
-            type="submit"
-            style={{
-              border: "1px solid #a2a9b1",
-              background: "#f8f9fa",
-              padding: "0.4rem 1rem",
-              cursor: "pointer",
-            }}
-          >
+        <div className="wiki-form-group">
+          <button type="submit" className="wiki-button">
             Générer la page
           </button>
-        </p>
+        </div>
       </form>
     </>
   );
